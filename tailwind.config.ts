@@ -11,7 +11,8 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        primary: "#18453B"
+        primary: "#18453B",
+        t_primary: "#2c2c2c",
       },
     },
   },

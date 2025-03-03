@@ -39,7 +39,7 @@ export default function CalculatorForm() {
             value={num2}
             onChange={(e) => setNum2(Number(e.target.value) || 0)}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
-            placeholder="0.00"
+            placeholder=""
           />
         </div>
       </label>
@@ -49,6 +49,11 @@ export default function CalculatorForm() {
       </div>
 
       <p className="relative right-0 p-2">1 / 4</p>
+
+      <div className="flex flex-row justify-center justify-items-center gap-2">
+            <button>Previous</button>
+            <button>Next</button>
+          </div>
     </div>
   );
 }

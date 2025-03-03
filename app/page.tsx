@@ -28,14 +28,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center bg-primary">
           <CalculatorForm />
-          <div className="flex flex-row justify-center justify-items-center gap-2">
-            <button>Previous</button>
-            <button>Next</button>
-          </div>
+          
         </div>
       </div>
       <p className="fixed bottom-56 right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
-        Created by <a href="https://www.sarahpaluszny.com">Sarah Paluszny</a>
+        Created by <Link href="/creator">Sarah Paluszny</Link>
       </p>
     </>
   );

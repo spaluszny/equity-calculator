@@ -8,13 +8,13 @@ export default function CalculatorForm() {
   const sum = num1 + num2;
 
   return (
-    <div className="p-4 max-w-md mx-auto">
-      <h2 className="text-2xl font-semibold mb-4">
+    <div className="grid grid-cols-4 max-w-lg mx-auto">
+      <h2 className="col-span-4 text-2xl font-semibold mb-4">
         First, what&#39;s your situation?
       </h2>
 
-      <label className="block mb-2 ">
-        Gross Yearly Salary:
+      <label className="mr-6 mb-2 col-span-2 ">
+        Gross yearly salary:
         <div className="relative w-full">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
             $
@@ -24,12 +24,26 @@ export default function CalculatorForm() {
             value={num1}
             onChange={(e) => setNum1(Number(e.target.value) || 0)}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            placeholder="0"
           />
         </div>
       </label>
 
-      <label className="block mb-2">
-        Strike Price:
+      <label className="mr-6 mb-2 col-span-2 ">
+        Expected company valuation
+        <div className="relative w-full">
+          <input
+            type="range"
+            value={num1}
+            onChange={(e) => setNum1(Number(e.target.value) || 0)}
+            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            placeholder="0"
+          />
+        </div>
+      </label>
+
+      <label className="mb-2 mr-6 col-span-2">
+        Strike price:
         <div className="relative w-full">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
             $
@@ -39,21 +53,60 @@ export default function CalculatorForm() {
             value={num2}
             onChange={(e) => setNum2(Number(e.target.value) || 0)}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
-            placeholder=""
+            placeholder="0"
           />
         </div>
       </label>
 
-      <div className="mt-4 p-2 bg-gray-100 rounded text-black">
+      <label className="mb-2 col-span-2">
+        Strike price:
+        <div className="relative w-full">
+          <input
+            type="range"
+            value={num2}
+            onChange={(e) => setNum2(Number(e.target.value) || 0)}
+            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            placeholder="0"
+          />
+        </div>
+      </label>
+
+
+      <label className="block mr-6 mb-2 col-span-2">
+        Equity component:
+        <div className="relative w-full">
+          <input
+            type="number"
+            // value={num2}
+            //onChange={(e) => setNum2(Number(e.target.value) || 0)}
+            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            placeholder="0"
+          />
+        </div>
+      </label>
+
+      <label className="block mb-2 col-span-2">
+      Number of fully diluted shares
+        <div className="relative w-full">
+          <input
+            type="number"
+            // value={num2}
+            //onChange={(e) => setNum2(Number(e.target.value) || 0)}
+            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            placeholder="0"
+          />
+        </div>
+      </label>
+
+      <div className="col-span-2 mt-4 p-2 rounded text-white">
+        <p>Package value</p>
         <strong>Sum: {sum}</strong>
       </div>
 
-      <p className="relative right-0 p-2">1 / 4</p>
 
-      <div className="flex flex-row justify-center justify-items-center gap-2">
-            <button>Previous</button>
-            <button>Next</button>
-          </div>
+            <button className="col-start-2 mr-2 mt-5">&#60;</button>
+            <button className="col-start-3 ml-2 mt-5">&#62;</button>
+      
     </div>
   );
 }

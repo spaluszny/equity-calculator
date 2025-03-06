@@ -97,10 +97,29 @@ export default function CalculatorForm() {
           />
         </div>
       </label>
+      <p className="col-span-4">Package value</p>
+      <div className="col-span-2 mt-4 p-2 rounded text-white">
+        <p>After 4 years</p>
+      </div>
 
       <div className="col-span-2 mt-4 p-2 rounded text-white">
-        <p>Package value</p>
-        <strong>Sum: {sum}</strong>
+        <p>Yearly</p>
+      </div>
+
+      <div className="col-span-1 mt-4 p-2 rounded text-white opacity-50 font-light italic">
+        <p>from salary</p>
+        <p>from equity</p>
+        
+      </div>
+      <div className="col-span-1 mt-4 p-2 rounded text-white font-bold">
+        <p>{sum}</p>
+        <p>{sum}</p>
+      </div>
+      <hr className="col-span-2 col-start-1"></hr>
+
+      <div className="col-span-1 col-start-2 p-2 rounded text-white font-bold">
+        <p>{sum}</p>
+      
       </div>
 
 

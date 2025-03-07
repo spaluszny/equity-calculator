@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { abbreviateNumber } from "js-abbreviation-number";
 
 export default function CalculatorForm() {
   const [salary, setSalary] = useState<number>([]);
@@ -8,6 +9,8 @@ export default function CalculatorForm() {
   const [companyValue, setCompanyValue] = useState<number>(0);
   const sum = salary + num2;
   const fourYearSalary = salary * 4;
+
+  const companyValueAbv = abbreviateNumber(companyValue,0, {symbols: ['', 'k', 'M', 'B' , 'T']})
 
 
   return (
@@ -27,7 +30,7 @@ export default function CalculatorForm() {
           <input
             type="number"
             value={salary}
-            onChange={(e) => setSalary(Number(e.target.value) || null)}
+            onChange={(e) => setSalary(Number(e.target.value) || [])}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
             placeholder="0"
           />
@@ -46,11 +49,12 @@ export default function CalculatorForm() {
             value={companyValue}
             min ="0"
             max = "1000000000"
+            step={1000000}
             onChange={(e) => setCompanyValue(Number(e.target.value) || 0)}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
             placeholder="0"
           />
-         <p>{companyValue}</p> 
+         <p>{companyValueAbv}</p> 
         </div>
 
       </label>
@@ -155,11 +159,11 @@ export default function CalculatorForm() {
 
       <p className="col-span-1 col-start-1  text-white font-bold">Total:</p>
 
-      <p className="col-span-1 col-start-2  text-white font-bold">{sum}</p>
+      <p className="col-span-1 col-start-2  text-white font-bold">${sum}</p>
 
       <p className="col-span-1 col-start-3  text-white font-bold">Total:</p>
 
-      <p className="col-span-1 col-start-4 text-white font-bold">{sum}</p>
+      <p className="col-span-1 col-start-4 text-white font-bold">${sum}</p>
 
       {/* Form buttons */}
       <button className="col-start-2 mr-2 mt-5">&#60;</button>

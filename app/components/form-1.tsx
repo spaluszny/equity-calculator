@@ -42,6 +42,14 @@ export default function CalculatorForm() {
       return 0
   }
 
+  const formatNumber = (event) => {
+    if (event != undefined) {
+      return event.toLocaleString();
+    }
+    else
+      return 0
+  }
+
   //const companyValueAbv = abbreviateNumber(companyValue, 0, { symbols: ['', 'k', 'M', 'B', 'T'] })
 
   const companyValuationOutput = (pos) => {
@@ -61,21 +69,23 @@ export default function CalculatorForm() {
     }
   }
 
-  const salaryNum = unformatNumber(salary);
-  const strikeNum = unformatNumber(strikePrice);
-  const optionNum = unformatNumber(equity);
-  const ofSharesNum = unformatNumber(fullyDiluted);
+  const salaryNum = Number(unformatNumber(salary));
+  const strikeNum = Number(unformatNumber(strikePrice));
+  const optionNum = Number(unformatNumber(equity));
+  const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
   const valuationAbbv = companyValuationOutput(companyValue);
-  const valuation = unabbreviateNumber(valuationAbbv);
+  const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
 
   //const sum = salary + num2;
 
-  const finalShareValue = ((1-dilution)*valuation)/ofSharesNum;
+  const finalShareValue =  Number(((1 - dilution) * valuation) / ofSharesNum);
 
 
   const fourYearSalary = salaryNum * 4;
-  const yearlyStock = optionNum * Math.max(finalShareValue-strikeNum,0)/4
-  const yearlyBoth = salaryNum + yearlyStock
+  const fourYearStock = Number(optionNum * Math.max(finalShareValue-strikeNum,0));
+  const fourYearBoth = (fourYearSalary + fourYearStock);
+  const yearlyStock = optionNum * Math.max(finalShareValue-strikeNum,0)/4;
+  const yearlyBoth = (salaryNum + yearlyStock);
 
 
   // const getStepValue = (companyValue) =>{
@@ -215,8 +225,8 @@ export default function CalculatorForm() {
       </div>
 
       <div className="col-span-1 rounded text-white font-bold">
-        <p>${fourYearSalary}</p>
-        <p>${salaryNum}</p>
+        <p>${formatNumber(fourYearSalary)}</p>
+        <p>${formatNumber(fourYearStock)}</p>
       </div>
       <div className="col-span-1 col-start-3 rounded text-white opacity-50 font-light italic">
         <p>from salary</p>
@@ -224,8 +234,8 @@ export default function CalculatorForm() {
       </div>
 
       <div className="col-span-1  text-white font-bold">
-        <p>${salary}</p>
-        <p>${yearlyStock}</p>
+        <p>${formatNumber(salaryNum)}</p>
+        <p>${formatNumber(yearlyStock)}</p> 
       </div>
 
       <hr className="col-span-2 col-start-1 w-3/4"></hr>
@@ -234,11 +244,11 @@ export default function CalculatorForm() {
 
       <p className="col-span-1 col-start-1  text-white font-bold">Total:</p>
 
-      <p className="col-span-1 col-start-2  text-white font-bold">${salary}</p>
+      <p className="col-span-1 col-start-2  text-white font-bold">${formatNumber(fourYearBoth)}</p>
 
       <p className="col-span-1 col-start-3  text-white font-bold">Total:</p>
 
-      <p className="col-span-1 col-start-4 text-white font-bold">${yearlyBoth}</p>
+      <p className="col-span-1 col-start-4 text-white font-bold">${formatNumber(yearlyBoth)}</p>
 
       {/* Form buttons */}
       <button className="col-start-2 mr-2 mt-5">&#60;</button>

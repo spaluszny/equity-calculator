@@ -11,8 +11,8 @@ export default function CalculatorForm() {
   const [strikePrice, setStrikePrice] = useState();
   const [equity, setEquity] = useState();
   const [fullyDiluted, setFullyDiluted] = useState();
-  const [companyValue, setCompanyValue] = useState<number>(0);
-  const [dilution, setDilution] = useState<number>(0);
+  const [companyValue, setCompanyValue] = useState<number>(1);
+  const [dilution, setDilution] = useState<number>(.1);
   const dilutionPercent = (dilution * 100).toFixed(0)
 
   const handleChangeSalary = (event) => {
@@ -43,14 +43,13 @@ export default function CalculatorForm() {
   }
 
   const formatNumber = (event) => {
-    if (event != undefined) {
+    if (!isNaN(event)) {
       return event.toLocaleString();
     }
     else
       return 0
   }
 
-  //const companyValueAbv = abbreviateNumber(companyValue, 0, { symbols: ['', 'k', 'M', 'B', 'T'] })
 
   const companyValuationOutput = (pos) => {
     let posOuput = 0;
@@ -123,9 +122,9 @@ export default function CalculatorForm() {
 
       {/* Company Valuation input */}
 
-      <label className="mr-6 mb-2 col-span-2 ">
+      <label className="col-span-2">
         Expected company valuation:
-        <div className="w-full">
+        <div className="w-full flex justify-around items-center gap-2">
           <input
             type="range"
             value={companyValue}
@@ -162,7 +161,7 @@ export default function CalculatorForm() {
 
       <label className="mb-2 col-span-2">
         Expected additional dilution:
-        <div className="relative w-full">
+        <div className="flex gap-2 w-full">
           <input
             type="range"
             min="0"
@@ -170,7 +169,7 @@ export default function CalculatorForm() {
             step=".01"
             value={dilution}
             onChange={handleChangeDilution}
-            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            className="w-full p-2 border rounded text-black"
             placeholder="0"
           />
           <p>{dilutionPercent}%</p>

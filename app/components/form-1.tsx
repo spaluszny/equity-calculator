@@ -1,38 +1,57 @@
 "use client";
 
-import { useState } from "react";
+// import { useState } from "react";
 import { abbreviateNumber } from "js-abbreviation-number";
 import { NumericFormat } from 'react-number-format';
 import { unabbreviateNumber } from "js-abbreviation-number";
 
+type UserData = {
+  salary: string,
+  strikePrice: string,
+  equity: string,
+  fullyDiluted: string,
+  companyValue: string,
+  dilution: string,
+}
 
-export default function CalculatorForm() {
-  const [salary, setSalary] = useState();
-  const [strikePrice, setStrikePrice] = useState();
-  const [equity, setEquity] = useState();
-  const [fullyDiluted, setFullyDiluted] = useState();
-  const [companyValue, setCompanyValue] = useState<number>(1);
-  const [dilution, setDilution] = useState<number>(.1);
-  const dilutionPercent = (dilution * 100).toFixed(0)
+type UserFormProps = UserData & {
+  updateFields: (fields: Partial<UserData>) => void
+}
 
-  const handleChangeSalary = (event) => {
-    setSalary(event.target.value)
-  }
 
-  const handleChangeStrike = (event) => {
-    setStrikePrice(event.target.value)
-  }
+export default function CalculatorForm({ salary,
+  strikePrice,
+  equity,
+  fullyDiluted,
+  companyValue,
+  dilution,
+  updateFields }: UserFormProps) {
+  // const [salary, setSalary] = useState();
+  // const [strikePrice, setStrikePrice] = useState();
+  // const [equity, setEquity] = useState();
+  // const [fullyDiluted, setFullyDiluted] = useState();
+  // const [companyValue, setCompanyValue] = useState<number>(1);
+  // const [dilution, setDilution] = useState<number>(.1);
+  const dilutionPercent = (Number(dilution) * 100).toFixed(0)
 
-  const handleChangeEquity = (event) => {
-    setEquity(event.target.value)
-  }
+  // const handleChangeSalary = (event) => {
+  //   setSalary(event.target.value)
+  // }
 
-  const handleChangeFully = (event) => {
-    setFullyDiluted(event.target.value)
-  }
-  const handleChangeDilution = (event) => {
-    setDilution(event.target.value)
-  }
+  // const handleChangeStrike = (event) => {
+  //   setStrikePrice(event.target.value)
+  // }
+
+  // const handleChangeEquity = (event) => {
+  //   setEquity(event.target.value)
+  // }
+
+  // const handleChangeFully = (event) => {
+  //   setFullyDiluted(event.target.value)
+  // }
+  // const handleChangeDilution = (event) => {
+  //   setDilution(event.target.value)
+  // }
 
   const unformatNumber = (event) => {
     if (event != undefined) {
@@ -72,26 +91,26 @@ export default function CalculatorForm() {
   const strikeNum = Number(unformatNumber(strikePrice));
   const optionNum = Number(unformatNumber(equity));
   const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
+
   const valuationAbbv = companyValuationOutput(companyValue);
   const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
 
   //const sum = salary + num2;
 
-  const finalShareValue =  Number(((1 - dilution) * valuation) / ofSharesNum);
+  const finalShareValue =  Number(((1 - Number(dilution)) * valuation) / ofSharesNum);
 
 
   const fourYearSalary = salaryNum * 4;
-  const fourYearStock = Number(optionNum * Math.max(finalShareValue-strikeNum,0));
+  const fourYearStock = ofSharesNum !== 0 ? Number(optionNum * Math.max(finalShareValue-strikeNum,0)): 0;
+  const yearlyStock = ofSharesNum !== 0 ? optionNum * Math.max(finalShareValue-strikeNum,0)/4: 0;
   const fourYearBoth = (fourYearSalary + fourYearStock);
-  const yearlyStock = optionNum * Math.max(finalShareValue-strikeNum,0)/4;
+
   const yearlyBoth = (salaryNum + yearlyStock);
 
 
   // const getStepValue = (companyValue) =>{
   //   if (companyValue < 10000000) return 1000000
   // }
-
-
 
 
   return (
@@ -111,9 +130,10 @@ export default function CalculatorForm() {
           <NumericFormat
             value={salary}
             thousandSeparator=","
-            onChange={handleChangeSalary}
+            onChange={e => updateFields({ salary: e.target.value })}
             className="w-full p-2 pl-8 border rounded mt-1 text-black"
             placeholder="0"
+            required
           />
         </div>
       </label>
@@ -124,15 +144,16 @@ export default function CalculatorForm() {
 
       <label className="col-span-2">
         Expected company valuation:
-        <div className="w-full flex justify-around items-center gap-2">
+        <div className="w-full flex justify-between items-center gap-2">
           <input
             type="range"
             value={companyValue}
             min="0"
             max="37"
             step="1"
-            onChange={(e) => setCompanyValue(Number(e.target.value) || 0)}
-            className="w-full p-2 border rounded mt-1 text-black"
+            onChange={e => updateFields({ companyValue: e.target.value })}
+            // {(e) => setCompanyValue(Number(e.target.value) || 0)}
+            className="w-3/4 p-2 rounded mt-1 text-black"
             placeholder="10"
           />
           <p>${companyValuationOutput(companyValue)}</p>
@@ -150,9 +171,11 @@ export default function CalculatorForm() {
           <NumericFormat
             value={strikePrice}
             thousandSeparator=","
-            onChange={handleChangeStrike}
-            className="w-full p-2 pl-8 border rounded mt-1 text-black"
+            onChange={e => updateFields({ strikePrice: e.target.value })}
+            className="w-full p-2 pl-8 rounded mt-1 text-black"
             placeholder="0"
+            
+            required
           />
         </div>
       </label>
@@ -161,15 +184,15 @@ export default function CalculatorForm() {
 
       <label className="mb-2 col-span-2">
         Expected additional dilution:
-        <div className="flex gap-2 w-full">
+        <div className="w-full flex justify-between items-center gap-2">
           <input
             type="range"
             min="0"
             max=".6"
             step=".01"
             value={dilution}
-            onChange={handleChangeDilution}
-            className="w-full p-2 border rounded text-black"
+            onChange={e => updateFields({ dilution: e.target.value })}
+            className="w-3/4 p-2 rounded text-black"
             placeholder="0"
           />
           <p>{dilutionPercent}%</p>
@@ -184,9 +207,10 @@ export default function CalculatorForm() {
           <NumericFormat
             value={equity}
             thousandSeparator=","
-            onChange={handleChangeEquity}
-            className="w-full p-2 pl-4 border rounded mt-1 text-black"
+            onChange={e => updateFields({ equity: e.target.value })}
+            className="w-full p-2 pl-4 rounded mt-1 text-black"
             placeholder="0"
+            required
           />
         </div>
       </label>
@@ -199,9 +223,10 @@ export default function CalculatorForm() {
           <NumericFormat
             value={fullyDiluted}
             thousandSeparator=","
-            onChange={handleChangeFully}
+            onChange={e => updateFields({ fullyDiluted: e.target.value })}
             className="w-full p-2 pl-4 border rounded mt-1 text-black"
             placeholder="0"
+            required
           />
         </div>
 
@@ -248,10 +273,6 @@ export default function CalculatorForm() {
       <p className="col-span-1 col-start-3  text-white font-bold">Total:</p>
 
       <p className="col-span-1 col-start-4 text-white font-bold">${formatNumber(yearlyBoth)}</p>
-
-      {/* Form buttons */}
-      <button className="col-start-2 mr-2 mt-5">&#60;</button>
-      <button className="col-start-3 ml-2 mt-5">&#62;</button>
 
     </div>
   );

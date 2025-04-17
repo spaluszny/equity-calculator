@@ -33,20 +33,19 @@ export default function FormCalculations({ view, updateFields, ...formData }) {
         <div>
             {view === 'form' && (
                 <CalculatorForm
-                    {...formData}
-                    updateFields={updateFields}
-                    fourYearSalary={fourYearSalary}
-                    yearlyStock={yearlyStock}
-                    fourYearStock={fourYearStock}
-                    fourYearBoth={fourYearBoth}
-                    yearlyBoth={yearlyBoth}
-                />
+                salary={''} strikePrice={''} equity={''} fullyDiluted={''} companyValue={''} dilution={''} {...formData}
+                updateFields={updateFields}
+                fourYearSalary={fourYearSalary}
+                yearlyStock={yearlyStock}
+                fourYearStock={fourYearStock}
+                fourYearBoth={fourYearBoth}
+                yearlyBoth={yearlyBoth}                />
             )}
             {view === 'stats' && (
                 <FormStats
                     // yearlyStock={yearlyStock} 
                     fourYearBoth={fourYearBoth}
-                    yearlyBoth={yearlyBoth} />
+                    yearlyBoth={yearlyBoth} yearlyStock={0} />
             )}
         </div>
     );

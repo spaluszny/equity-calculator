@@ -63,8 +63,8 @@ export default function Home() {
 
 
       <div className="md:grid md:grid-cols-2 h-screen">
-        <div className="flex flex-col justify-center items-center bg-white text-black w-2/3 mx-auto pb-20">
-          <h1 className="font-bold p-2 text-2xl text-t_primary pt-20">
+        <div className="flex flex-col justify-center items-center bg-white text-black p-5 md:w-2/3 mx-auto pb-20">
+          <h1 className="font-bold p-2 text-lg md:text-2xl text-t_primary pt-20">
             Equity Start Up Calculator
           </h1>
           <p className="text-center">

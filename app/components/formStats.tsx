@@ -6,7 +6,7 @@ type Props = {
 
 export default function FormStats({ yearlyBoth, fourYearBoth }: Props) {
     return (
-        <div className="p-4 text-white rounded h-[500px] flex flex-col justify-center">
+        <div className="p-4 text-white rounded flex flex-col justify-center">
 
             <h1 className="font-bold p-2 text-2xl">Congrats, here are your stats!</h1>
 

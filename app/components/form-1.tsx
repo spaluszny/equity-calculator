@@ -21,7 +21,7 @@ type UserData = {
 
 type UserFormProps = UserData & {
   updateFields: (fields: Partial<UserData>) => void
-} ;
+};
 
 
 export default function CalculatorForm({
@@ -80,14 +80,14 @@ export default function CalculatorForm({
   }
 
   return (
-    <div className="grid grid-cols-4 h-[500px] mx-auto">
-      <h2 className="col-span-4 text-2xl font-semibold mb-4">
+    <div className="grid grid-cols-2 mx-auto">
+      <h2 className="col-span-2 text-2xl font-semibold mb-4">
         First, what&#39;s your situation?
       </h2>
 
       {/* gross salary input */}
 
-      <label className="mr-6 mb-2 col-span-2 ">
+      <label className="mr-6 mb-2 ">
         Gross yearly salary:
         <div className="relative w-full">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
@@ -108,7 +108,7 @@ export default function CalculatorForm({
 
       {/* Company Valuation input */}
 
-      <label className="col-span-2">
+      <label className="">
         Expected company valuation:
         <div className="w-full flex justify-between items-center gap-2">
           <input
@@ -128,7 +128,7 @@ export default function CalculatorForm({
 
       {/* Strike price input */}
 
-      <label className="mb-2 mr-6 col-span-2">
+      <label className="mb-2 mr-6 ">
         Strike price:
         <div className="relative w-full">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
@@ -140,7 +140,7 @@ export default function CalculatorForm({
             onChange={e => updateFields({ strikePrice: e.target.value })}
             className="w-full p-2 pl-8 rounded mt-1 text-black"
             placeholder="0"
-            
+
             required
           />
         </div>
@@ -148,7 +148,7 @@ export default function CalculatorForm({
 
       {/* Expected additional dilution input */}
 
-      <label className="mb-2 col-span-2">
+      <label className="mb-2">
         Expected additional dilution:
         <div className="w-full flex justify-between items-center gap-2">
           <input
@@ -167,7 +167,7 @@ export default function CalculatorForm({
 
       {/* Equity component */}
 
-      <label className="block mr-6 mb-2 col-span-2">
+      <label className="block mr-6 mb-2">
         Equity component:
         <div className="relative w-full">
           <NumericFormat
@@ -183,7 +183,7 @@ export default function CalculatorForm({
 
       {/* Number of fully diluted shares input */}
 
-      <label className="block mb-2 col-span-2">
+      <label className="block mb-2">
         Number of fully diluted shares:
         <div className="relative w-full">
           <NumericFormat
@@ -197,46 +197,44 @@ export default function CalculatorForm({
         </div>
       </label>
 
-      <p className="col-span-4 pt-4 font-extrabold">Package value</p>
-      <div className="col-span-2 rounded text-white">
-        <p>After 4 years</p>
+      <p className="col-span-2 pt-4 font-extrabold">Package value</p>
+
+      <div className="grid grid-cols-2 col-span-2 md:col-span-1 pt-2">
+          <p className="col-span-2">After 4 years</p>
+        <div className="col-span-1 rounded text-white opacity-50 font-light italic">
+          <p>from salary</p>
+          <p>from equity</p>
+        </div>
+
+        <div className="rounded text-white font-bold">
+          <p>${formatNumber(fourYearSalary)}</p>
+          <p>${formatNumber(fourYearStock)}</p>
+        </div>
+
+        <hr className="col-span-2 w-3/4"></hr>
+
+        <p className=" text-white font-bold">Total:</p>
+
+        <p className=" text-white font-bold">${formatNumber(fourYearBoth)}</p>
       </div>
 
-      <div className="col-span-2 rounded text-white">
-        <p>Yearly</p>
+      <div className="grid grid-cols-2 col-span-2 md:col-span-1 pt-2">
+          <p className="col-span-2">Yearly</p>
+
+        <div className=" rounded text-white opacity-50 font-light italic">
+          <p>from salary</p>
+          <p>from equity</p>
+        </div>
+
+        <div className="  text-white font-bold">
+          <p>${formatNumber(unformatNumber(salary))}</p>
+          <p>${formatNumber(yearlyStock)}</p>
+        </div>
+
+        <hr className="col-span-2 w-3/4"></hr>
+        <p className=" text-white font-bold">Total:</p>
+        <p className=" text-white font-bold">${formatNumber(yearlyBoth)}</p>
       </div>
-
-      <div className="col-span-1 rounded text-white opacity-50 font-light italic">
-        <p>from salary</p>
-        <p>from equity</p>
-      </div>
-
-      <div className="col-span-1 rounded text-white font-bold">
-        <p>${formatNumber(fourYearSalary)}</p>
-        <p>${formatNumber(fourYearStock)}</p>
-      </div>
-      <div className="col-span-1 col-start-3 rounded text-white opacity-50 font-light italic">
-        <p>from salary</p>
-        <p>from equity</p>
-      </div>
-
-      <div className="col-span-1  text-white font-bold">
-        <p>${formatNumber(unformatNumber(salary))}</p>
-        <p>${formatNumber(yearlyStock)}</p> 
-      </div>
-
-      <hr className="col-span-2 col-start-1 w-3/4"></hr>
-
-      <hr className="col-span-2 col-start-3 w-3/4"></hr>
-
-      <p className="col-span-1 col-start-1  text-white font-bold">Total:</p>
-
-      <p className="col-span-1 col-start-2  text-white font-bold">${formatNumber(fourYearBoth)}</p>
-
-      <p className="col-span-1 col-start-3  text-white font-bold">Total:</p>
-
-      <p className="col-span-1 col-start-4 text-white font-bold">${formatNumber(yearlyBoth)}</p>
-
     </div>
   );
 }
@@ -247,26 +245,26 @@ export default function CalculatorForm({
 
 
 
-  // const salaryNum = Number(unformatNumber(salary));
-  // const strikeNum = Number(unformatNumber(strikePrice));
-  // const optionNum = Number(unformatNumber(equity));
-  // const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
+// const salaryNum = Number(unformatNumber(salary));
+// const strikeNum = Number(unformatNumber(strikePrice));
+// const optionNum = Number(unformatNumber(equity));
+// const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
 
-  // const valuationAbbv = companyValuationOutput(companyValue);
-  // const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
+// const valuationAbbv = companyValuationOutput(companyValue);
+// const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
 
-  // //const sum = salary + num2;
+// //const sum = salary + num2;
 
-  // const finalShareValue =  Number(((1 - Number(dilution)) * valuation) / ofSharesNum);
+// const finalShareValue =  Number(((1 - Number(dilution)) * valuation) / ofSharesNum);
 
-  // const fourYearSalary = salaryNum * 4;
-  // const fourYearStock = ofSharesNum !== 0 ? Number(optionNum * Math.max(finalShareValue-strikeNum,0)): 0;
-  // const yearlyStock = ofSharesNum !== 0 ? optionNum * Math.max(finalShareValue-strikeNum,0)/4: 0;
-  // const fourYearBoth = (fourYearSalary + fourYearStock);
+// const fourYearSalary = salaryNum * 4;
+// const fourYearStock = ofSharesNum !== 0 ? Number(optionNum * Math.max(finalShareValue-strikeNum,0)): 0;
+// const yearlyStock = ofSharesNum !== 0 ? optionNum * Math.max(finalShareValue-strikeNum,0)/4: 0;
+// const fourYearBoth = (fourYearSalary + fourYearStock);
 
-  // const yearlyBoth = (salaryNum + yearlyStock);
+// const yearlyBoth = (salaryNum + yearlyStock);
 
 
-  // const getStepValue = (companyValue) =>{
-  //   if (companyValue < 10000000) return 1000000
-  // }
+// const getStepValue = (companyValue) =>{
+//   if (companyValue < 10000000) return 1000000
+// }

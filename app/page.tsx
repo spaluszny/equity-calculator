@@ -93,9 +93,9 @@ export default function Home() {
 
 
       </div>
-      <p className="fixed bottom-56 right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
+      {/* <p className="absolute bottom-300 right-3 lg:bottom-56 lg:right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
         Created by <Link href="/creator">Sarah Paluszny</Link>
-      </p>
+      </p> */}
     </>
   );
 }

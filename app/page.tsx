@@ -1,6 +1,7 @@
 // import Image from "next/image";
 "use client";
 import FormCalculations from "./components/formCalculations";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 // import Link from "next/link";
 import Chart from "./components/chart";
 import { useMultistepForm } from "./components/useMultistepForm";
@@ -91,7 +92,7 @@ export default function Home() {
           </div>
         </form>
 
-
+        <SpeedInsights/>
       </div>
       {/* <p className="absolute bottom-300 right-3 lg:bottom-56 lg:right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
         Created by <Link href="/creator">Sarah Paluszny</Link>

@@ -1,10 +1,9 @@
 // import Image from "next/image";
 "use client";
-import CalculatorForm from "./components/form-1";
+import FormCalculations from "./components/formCalculations";
 import Link from "next/link";
 import Chart from "./components/chart";
 import { useMultistepForm } from "./components/useMultistepForm";
-import { FormStats } from "./components/formStats";
 import { useState } from "react";
 import { FormEvent } from "react";
 
@@ -14,17 +13,18 @@ type FormData = {
   equity: string,
   fullyDiluted: string,
   companyValue: string,
-  dilution: string
+  dilution: string,
+  fourYearSalary: number
 }
 
 const INITIAL_DATA: FormData = {
-
   salary: "",
   strikePrice: "",
   equity: "",
   fullyDiluted: "",
   companyValue: "1",
-  dilution: ".1"
+  dilution: ".1",
+  fourYearSalary: 0,
 }
 
 
@@ -40,42 +40,43 @@ export default function Home() {
   }
   const { step, steps, currentStepIndex, isFirstStep, isLastStep, back, next } =
     useMultistepForm([
-      <CalculatorForm {...data} updateFields={updateFields} key="calculator" />,
-      <FormStats {...data} key="stats" />
+      <FormCalculations view="form" {...data} updateFields={updateFields} key="calculator" />,
+      <FormCalculations view="stats" {...data} updateFields={updateFields} key="calculator" />
     ])
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
-    if (!isLastStep) next()
+    if (!isLastStep) return  next()
+    alert ("success")
 
   }
   return (
     <>
-      <Link
+      {/* <Link
         href="/about"
         className="fixed top-10 right-10 origin-top-right font-bold cursor-pointer text-white"
       ><button>
           How It Works</button>
-      </Link>
+      </Link> */}
 
 
 
-      <div className="grid grid-cols-2 h-screen">
-        <div className="flex flex-col justify-center items-center bg-white text-black w-2/3 mx-auto">
-          <h1 className="font-bold p-2 text-2xl text-t_primary">
+      <div className="md:grid md:grid-cols-2 h-screen">
+        <div className="flex flex-col justify-center items-center bg-white text-black w-2/3 mx-auto pb-20">
+          <h1 className="font-bold p-2 text-2xl text-t_primary pt-20">
             Equity Start Up Calculator
           </h1>
-          <p>
+          <p className="text-center">
             Equity is important when it comes to working for a start up. Use
             this calculator to see how much you could make at your company based
             on your equity.
           </p>
-          <div className="hidden lg:block w-sm pt-10">
+          <div className="block w-sm pt-10">
             <Chart />
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="flex flex-col justify-center items-center bg-primary">
+        <form onSubmit={onSubmit} className="flex flex-col justify-center items-center bg-primary pt-20 pb-20">
           {/* <div className="flex-row space-x-4 gap-10">
             {Array.from({ length: steps.length }, (_, index) => (
               <hr key={index} className="w-10 my-4" />

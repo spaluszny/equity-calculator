@@ -3,7 +3,7 @@
 // import { useState } from "react";
 import { abbreviateNumber } from "js-abbreviation-number";
 import { NumericFormat } from 'react-number-format';
-import { unabbreviateNumber } from "js-abbreviation-number";
+// import { unabbreviateNumber } from "js-abbreviation-number";
 
 type UserData = {
   salary: string,
@@ -12,54 +12,44 @@ type UserData = {
   fullyDiluted: string,
   companyValue: string,
   dilution: string,
+  fourYearSalary: number,
+  yearlyStock: number,
+  fourYearStock: number,
+  fourYearBoth: number,
+  yearlyBoth: number
 }
 
 type UserFormProps = UserData & {
   updateFields: (fields: Partial<UserData>) => void
-}
+} ;
 
 
-export default function CalculatorForm({ salary,
+export default function CalculatorForm({
+  salary,
   strikePrice,
   equity,
   fullyDiluted,
   companyValue,
   dilution,
-  updateFields }: UserFormProps) {
-  // const [salary, setSalary] = useState();
-  // const [strikePrice, setStrikePrice] = useState();
-  // const [equity, setEquity] = useState();
-  // const [fullyDiluted, setFullyDiluted] = useState();
-  // const [companyValue, setCompanyValue] = useState<number>(1);
-  // const [dilution, setDilution] = useState<number>(.1);
+  fourYearSalary,
+  yearlyStock,
+  fourYearStock,
+  fourYearBoth,
+  yearlyBoth,
+  updateFields
+  // finalShareValue,
+}: UserFormProps) {
+
   const dilutionPercent = (Number(dilution) * 100).toFixed(0)
 
-  // const handleChangeSalary = (event) => {
-  //   setSalary(event.target.value)
-  // }
 
-  // const handleChangeStrike = (event) => {
-  //   setStrikePrice(event.target.value)
+  // const unformatNumber = (event) => {
+  //   if (event != undefined) {
+  //     return event.replace(/,/g, "")
+  //   }
+  //   else
+  //     return 0
   // }
-
-  // const handleChangeEquity = (event) => {
-  //   setEquity(event.target.value)
-  // }
-
-  // const handleChangeFully = (event) => {
-  //   setFullyDiluted(event.target.value)
-  // }
-  // const handleChangeDilution = (event) => {
-  //   setDilution(event.target.value)
-  // }
-
-  const unformatNumber = (event) => {
-    if (event != undefined) {
-      return event.replace(/,/g, "")
-    }
-    else
-      return 0
-  }
 
   const formatNumber = (event) => {
     if (!isNaN(event)) {
@@ -68,6 +58,8 @@ export default function CalculatorForm({ salary,
     else
       return 0
   }
+
+  const unformatNumber = (value) => Number((value || '0').toString().replace(/,/g, ''));
 
 
   const companyValuationOutput = (pos) => {
@@ -87,34 +79,8 @@ export default function CalculatorForm({ salary,
     }
   }
 
-  const salaryNum = Number(unformatNumber(salary));
-  const strikeNum = Number(unformatNumber(strikePrice));
-  const optionNum = Number(unformatNumber(equity));
-  const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
-
-  const valuationAbbv = companyValuationOutput(companyValue);
-  const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
-
-  //const sum = salary + num2;
-
-  const finalShareValue =  Number(((1 - Number(dilution)) * valuation) / ofSharesNum);
-
-
-  const fourYearSalary = salaryNum * 4;
-  const fourYearStock = ofSharesNum !== 0 ? Number(optionNum * Math.max(finalShareValue-strikeNum,0)): 0;
-  const yearlyStock = ofSharesNum !== 0 ? optionNum * Math.max(finalShareValue-strikeNum,0)/4: 0;
-  const fourYearBoth = (fourYearSalary + fourYearStock);
-
-  const yearlyBoth = (salaryNum + yearlyStock);
-
-
-  // const getStepValue = (companyValue) =>{
-  //   if (companyValue < 10000000) return 1000000
-  // }
-
-
   return (
-    <div className="grid grid-cols-4 max-w-lg mx-auto">
+    <div className="grid grid-cols-4 h-[500px] mx-auto">
       <h2 className="col-span-4 text-2xl font-semibold mb-4">
         First, what&#39;s your situation?
       </h2>
@@ -218,7 +184,7 @@ export default function CalculatorForm({ salary,
       {/* Number of fully diluted shares input */}
 
       <label className="block mb-2 col-span-2">
-        Number of fully diluted shares
+        Number of fully diluted shares:
         <div className="relative w-full">
           <NumericFormat
             value={fullyDiluted}
@@ -229,9 +195,6 @@ export default function CalculatorForm({ salary,
             required
           />
         </div>
-
-
-
       </label>
 
       <p className="col-span-4 pt-4 font-extrabold">Package value</p>
@@ -258,7 +221,7 @@ export default function CalculatorForm({ salary,
       </div>
 
       <div className="col-span-1  text-white font-bold">
-        <p>${formatNumber(salaryNum)}</p>
+        <p>${formatNumber(unformatNumber(salary))}</p>
         <p>${formatNumber(yearlyStock)}</p> 
       </div>
 
@@ -277,3 +240,33 @@ export default function CalculatorForm({ salary,
     </div>
   );
 }
+
+
+
+
+
+
+
+  // const salaryNum = Number(unformatNumber(salary));
+  // const strikeNum = Number(unformatNumber(strikePrice));
+  // const optionNum = Number(unformatNumber(equity));
+  // const ofSharesNum = Number(unformatNumber(fullyDiluted)) ;
+
+  // const valuationAbbv = companyValuationOutput(companyValue);
+  // const valuation = unabbreviateNumber(valuationAbbv, ['', 'k', 'M', 'B', 'T']);
+
+  // //const sum = salary + num2;
+
+  // const finalShareValue =  Number(((1 - Number(dilution)) * valuation) / ofSharesNum);
+
+  // const fourYearSalary = salaryNum * 4;
+  // const fourYearStock = ofSharesNum !== 0 ? Number(optionNum * Math.max(finalShareValue-strikeNum,0)): 0;
+  // const yearlyStock = ofSharesNum !== 0 ? optionNum * Math.max(finalShareValue-strikeNum,0)/4: 0;
+  // const fourYearBoth = (fourYearSalary + fourYearStock);
+
+  // const yearlyBoth = (salaryNum + yearlyStock);
+
+
+  // const getStepValue = (companyValue) =>{
+  //   if (companyValue < 10000000) return 1000000
+  // }

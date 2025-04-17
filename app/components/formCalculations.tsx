@@ -42,7 +42,6 @@ export default function FormCalculations({ view, updateFields, ...formData }) {
                     yearlyBoth={yearlyBoth}
                 />
             )}
-
             {view === 'stats' && (
                 <FormStats
                     // yearlyStock={yearlyStock} 

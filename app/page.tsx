@@ -1,12 +1,11 @@
 // import Image from "next/image";
 "use client";
-import FormCalculations from "./components/formCalculations";
-import { SpeedInsights } from "@vercel/speed-insights/next"
-// import Link from "next/link";
-import Chart from "./components/chart";
-import { useMultistepForm } from "./components/useMultistepForm";
+import FormCalculations from "../components/formCalculations";
+import Chart from "../components/chart";
+import { useMultistepForm } from "@/components/useMultistepForm";
 import { useState } from "react";
 import { FormEvent } from "react";
+import Link from "next/link";
 
 type FormData = {
   salary: string,
@@ -53,12 +52,12 @@ export default function Home() {
   }
   return (
     <>
-      {/* <Link
+      <Link
         href="/about"
         className="fixed top-10 right-10 origin-top-right font-bold cursor-pointer text-white"
       ><button>
           How It Works</button>
-      </Link> */}
+      </Link>
 
 
 
@@ -78,11 +77,7 @@ export default function Home() {
         </div>
 
         <form onSubmit={onSubmit} className="flex flex-col justify-center items-center bg-primary pt-20 pb-20">
-          {/* <div className="flex-row space-x-4 gap-10">
-            {Array.from({ length: steps.length }, (_, index) => (
-              <hr key={index} className="w-10 my-4" />
-            ))}
-          </div> */}
+
           <div className="w-3/4">
             <div>{step}</div>
             <div className="flex flex-row justify-center">
@@ -92,11 +87,11 @@ export default function Home() {
           </div>
         </form>
 
-        <SpeedInsights/>
+        {/* <SpeedInsights/> */}
       </div>
-      {/* <p className="absolute bottom-300 right-3 lg:bottom-56 lg:right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
-        Created by <Link href="/creator">Sarah Paluszny</Link>
-      </p> */}
+      <p className="absolute bottom-300 right-3 lg:bottom-56 lg:right-3 transform -rotate-90 origin-bottom-right text-white text-sm ">
+        Created by <Link href="https://www.sarahpaluszny.com" target="_blank">Sarah Paluszny</Link>
+      </p>
     </>
   );
 }
